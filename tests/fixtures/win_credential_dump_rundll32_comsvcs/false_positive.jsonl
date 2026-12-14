@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\shell32.dll,Control_RunDLL desk.cpl", "EventID": 1, "Image": "C:\\Windows\\System32\\rundll32.exe", "ParentImage": "C:\\Windows\\explorer.exe", "User": "CORP\\jdoe"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, SomeOtherExport", "EventID": 1, "Image": "C:\\Windows\\System32\\rundll32.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe"}

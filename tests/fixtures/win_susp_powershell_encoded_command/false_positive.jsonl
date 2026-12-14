@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\backup.ps1", "EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "User": "CORP\\svc-backup"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "powershell.exe -NoProfile -Command \"Get-Service -Name wuauserv\"", "EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}

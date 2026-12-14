@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "wevtutil.exe gl Security", "EventID": 1, "Image": "C:\\Windows\\System32\\wevtutil.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "powershell.exe -Command \"Get-EventLog -LogName Security -Newest 50\"", "EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}

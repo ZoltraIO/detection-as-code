@@ -1,0 +1,31 @@
+title: Scheduled Task Created Pointing at User Writable Path
+id: 731e0b93-d959-46e4-8357-e77ea07ea4af
+status: test
+description: Detects schtasks creating a task that runs a binary from a user writable folder. Legit tasks usually point at Program Files or System32. Persistence that lives in AppData, Temp or Public is worth a look.
+author: Kail Kotz
+date: 2026/12/11
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection_create:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  selection_path:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  condition: selection_create and selection_path
+falsepositives:
+  - Software installers that register a task from a temp folder during setup
+level: medium

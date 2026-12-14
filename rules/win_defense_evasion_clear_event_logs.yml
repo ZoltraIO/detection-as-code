@@ -1,0 +1,26 @@
+title: Windows Event Log Cleared
+id: f8a8e1e6-4fe1-4f5f-9be7-ded59bdd2088
+status: test
+description: Detects clearing of the Windows event log, either with wevtutil or with PowerShell Clear-EventLog. Clearing logs is a classic step to hide what happened before it.
+author: Kail Kotz
+date: 2026/12/11
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection_wevtutil:
+    Image|endswith: '\wevtutil.exe'
+    CommandLine|contains: ' cl '
+  selection_powershell:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: 'Clear-EventLog'
+  condition: selection_wevtutil or selection_powershell
+falsepositives:
+  - Admins clearing logs during troubleshooting or lab resets
+level: high

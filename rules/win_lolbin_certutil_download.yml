@@ -1,0 +1,25 @@
+title: Certutil Used to Download a File
+id: 9c1732d2-627e-4016-b930-304e1c2492e0
+status: test
+description: Detects certutil.exe fetching a remote file with urlcache. Certutil is a certificate tool. It has no business downloading executables.
+author: Kail Kotz
+date: 2026/12/11
+references:
+  - https://attack.mitre.org/techniques/T1105/
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains|all:
+      - '-urlcache'
+      - '-f'
+  condition: selection
+falsepositives:
+  - Admins using certutil to fetch a certificate or CRL file
+level: medium

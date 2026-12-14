@@ -1,0 +1,25 @@
+title: Suspicious PowerShell Encoded Command
+id: 3afa1a69-be31-4009-ab3c-ae005cbe8c54
+status: test
+description: Detects PowerShell launched with an encoded command. Attackers hide payloads in base64 so the command line reads as gibberish instead of readable script.
+author: Kail Kotz
+date: 2026/12/11
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-enc'
+  condition: selection
+falsepositives:
+  - Admin scripts that pass encoded commands for legitimate automation
+level: high

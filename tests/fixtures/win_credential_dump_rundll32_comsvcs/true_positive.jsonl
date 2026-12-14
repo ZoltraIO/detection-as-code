@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\Users\\Public\\lsass.dmp full", "EventID": 1, "Image": "C:\\Windows\\System32\\rundll32.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "rundll32.exe comsvcs.dll, MiniDump 1012 C:\\Temp\\dump.dmp full", "EventID": 1, "Image": "C:\\Windows\\System32\\rundll32.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "User": "CORP\\jdoe"}

@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "schtasks.exe /create /tn \"Nightly Backup\" /tr \"C:\\Program Files\\Backup\\backup.exe\" /sc daily", "EventID": 1, "Image": "C:\\Windows\\System32\\schtasks.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "schtasks.exe /query /fo LIST /v", "EventID": 1, "Image": "C:\\Windows\\System32\\schtasks.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}

@@ -1,0 +1,2 @@
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "certutil.exe -store -user My", "EventID": 1, "Image": "C:\\Windows\\System32\\certutil.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}
+{"Computer": "DESKTOP-7K2P9Q1", "CommandLine": "certutil.exe -urlcache", "EventID": 1, "Image": "C:\\Windows\\System32\\certutil.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\admin"}
