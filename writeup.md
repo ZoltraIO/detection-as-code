@@ -20,7 +20,7 @@ Each rule lives in rules/ with a matching folder under tests/fixtures/. That fol
 
 The runner covers a small subset of Sigma. It handles contains, endswith, startswith and re, plus the all modifier, and conditions built from and, or and not. A rule that reaches for something outside that subset fails loudly. That was a deliberate choice. Silent passes are worse than loud failures when the whole point is trust.
 
-A GitHub Actions workflow in .github/workflows/detection-tests.yml is configured to run the suite on every push and pull request with Python 3.12 and PyYAML. On pushes to main it bundles the rules into a zip and uploads it as a workflow artifact once tests pass.
+I wrote a GitHub Actions workflow, detection-tests.yml, to run the suite on every push and pull request with Python 3.12 and PyYAML. On pushes to main it bundles the rules into a zip and uploads it as a workflow artifact once tests pass. The file is not in the repo yet, so CI has not run on GitHub.
 
 ## What it proves
 
@@ -28,11 +28,11 @@ A GitHub Actions workflow in .github/workflows/detection-tests.yml is configured
 
 tbh the harness matters more to me than the 5/5. A test suite that can't fail is decoration. The reproduce section below shows how to check it. The 5/5 means something because the harness can fail.
 
-It proves the logic does what the rule text says, and that the fixtures behave the way I wrote them. Workflow file sets the triggers I wanted, pins Python 3.12, uploads the zip artifact and only packages on main. That is the whole claim.
+It proves the logic does what the rule text says, and that the fixtures behave the way I wrote them. The workflow I wrote sets the triggers I wanted, pins Python 3.12, uploads the zip artifact and only packages on main. It still has to land in the repo and run. That is the whole claim.
 
 ## How to reproduce it
 
-Needs Python 3 and PyYAML locally. CI pins Python 3.12. From repo root:
+Needs Python 3 and PyYAML locally. The workflow pins Python 3.12. From repo root:
 
 ```bash
 pip install pyyaml
@@ -47,6 +47,6 @@ To add a rule, copy a file in rules/, give it a fresh UUID, add a fixtures folde
 
 ## Honest limits
 
-The rules ran only against hand-written Sysmon samples so far. Production logs and a real SIEM are still ahead. 5/5 means the logic matches my own samples. Detection rate on real attacks and false positive rate on a busy network get measured once the rules see real logs. The CI workflow waits for its first run, once the repo is hosted.
+The rules ran only against hand-written Sysmon samples so far. Production logs and a real SIEM are still ahead. 5/5 means the logic matches my own samples. Detection rate on real attacks and false positive rate on a busy network get measured once the rules see real logs. The CI workflow is written but not in the repo yet. Its first run is still ahead.
 
 Next step is getting these in front of real logs and seeing what breaks. Starting with whatever logs I can get first and going from there.

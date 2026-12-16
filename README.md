@@ -2,7 +2,7 @@
 
 I got tired of detection repos that are just a pile of rules nobody ever tests. An untested rule is a guess, and guesses are how you end up with alerts nobody trusts. So every rule in here has to prove itself before it ships.
 
-This is a small repo of Sigma-style detection rules for Windows process creation logs. Sigma is a portable YAML format for detection rules, and here a small custom Python runner evaluates them. Each rule ships with test samples. A Python runner checks them, and a GitHub Actions workflow is configured to run the checks on every push and pull request. When the tests pass on main, the workflow is set up to bundle the rules into a zip and upload it as a workflow artifact.
+This is a small repo of Sigma-style detection rules for Windows process creation logs. Sigma is a portable YAML format for detection rules, and here a small custom Python runner evaluates them. Each rule ships with test samples and a Python runner checks them. I wrote a GitHub Actions workflow for the checks too. That file is not in this repo yet, so CI is not running here. The 5/5 below is a local result.
 
 ## The rules
 
@@ -26,7 +26,7 @@ The runner only covers part of Sigma. It handles contains, endswith, startswith 
 
 ## Run it locally
 
-Needs Python 3 and PyYAML locally. CI pins Python 3.12.
+Needs Python 3 and PyYAML locally. The workflow I wrote pins Python 3.12.
 
 ```bash
 pip install pyyaml
@@ -40,7 +40,7 @@ Run it from repo root. Output is one line per rule and a summary at the end. Rig
 1. Copy an existing file in rules/ and rename it. The filename is how the tests find its fixtures, so keep it lowercase with underscores.
 2. Fill in the fields. The runner requires title, id, description, references, tags, logsource, detection and level, and it fails the run if any of them is missing. Status, author, date and falsepositives ride along in every rule here too. The id has to be a fresh UUID. `python -c "import uuid; print(uuid.uuid4())"` gives you one.
 3. Add a folder under tests/fixtures/ with the same name as the file. Put at least two true positives and two false positives in it, one JSON log per line. Make the false positives realistic. Use logs an admin would actually generate.
-4. Run the tests. Green means it is ready to share. Once the repo is hosted, that is the point to open the pull request.
+4. Run the tests. Green means it is ready to share. That is the point to open the pull request.
 
 A rule looks like this. This is the PowerShell rule from rules/, as it sits in the repo:
 
@@ -74,8 +74,8 @@ level: high
 
 ## CI
 
-.github/workflows/detection-tests.yml has two jobs. test is configured to run on every push and pull request. It installs Python 3.12 and PyYAML, then runs the suite. package runs after test passes on pushes to main. It zips the rules and uploads the bundle as a workflow artifact. Deploying the bundle into a live SIEM is the next step, and that waits until there is a SIEM to deploy to.
+I wrote the workflow, detection-tests.yml, with two jobs. test runs the suite on every push and pull request with Python 3.12 and PyYAML. package runs after test passes on pushes to main, zips the rules and uploads the bundle as a workflow artifact. The file has not landed in this repo yet, so none of that has run on GitHub. tbh that is the one loose end I keep staring at. Deploying the bundle into a live SIEM comes after that, and it waits until there is a SIEM to deploy to.
 
 ## Limits
 
-These rules ran only against hand-written Sysmon samples so far. Production logs and a real SIEM are still ahead. Passing here means the logic does what the rule says on my own samples. Real traffic is next test. That is where detection rate and false positive rate get measured. The CI workflow waits for its first run on GitHub, once the repo is hosted, so treat the 5/5 as a local result until then.
+These rules ran only against hand-written Sysmon samples so far. Production logs and a real SIEM are still ahead. Passing here means the logic does what the rule says on my own samples. Real traffic is next test. That is where detection rate and false positive rate get measured. The CI workflow is written but not in the repo yet, so treat the 5/5 as a local result until it lands and runs.
